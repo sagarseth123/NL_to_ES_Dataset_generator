@@ -1,0 +1,425 @@
+[
+  {
+    "domain": "E-commerce Orders",
+    "mapping": {
+      "properties": {
+        "order_id": {
+          "type": "keyword"
+        },
+        "customer_name": {
+          "type": "text"
+        },
+        "order_date": {
+          "type": "date"
+        },
+        "total_amount": {
+          "type": "double"
+        },
+        "shipping_address": {
+          "type": "text"
+        },
+        "order_status": {
+          "type": "keyword"
+        },
+        "payment_method": {
+          "type": "keyword"
+        }
+      },
+      "_meta": "E-commerce Orders"
+    },
+    "NLQ": "What were the total sales for orders placed in March 2024?",
+    "query": {
+      "query": {
+        "range": {
+          "order_date": {
+            "gte": "2024-03-01",
+            "lte": "2024-03-31"
+          }
+        }
+      },
+      "aggs": {
+        "total_sales": {
+          "sum": {
+            "field": "total_amount"
+          }
+        }
+      }
+    }
+  },
+  {
+    "domain": "E-commerce Orders",
+    "mapping": {
+      "properties": {
+        "order_id": {
+          "type": "keyword"
+        },
+        "customer_name": {
+          "type": "text"
+        },
+        "order_date": {
+          "type": "date"
+        },
+        "total_amount": {
+          "type": "double"
+        },
+        "shipping_address": {
+          "type": "text"
+        },
+        "order_status": {
+          "type": "keyword"
+        },
+        "payment_method": {
+          "type": "keyword"
+        }
+      },
+      "_meta": "E-commerce Orders"
+    },
+    "NLQ": "Find all orders shipped to California that used PayPal.",
+    "query": {
+      "query": {
+        "bool": {
+          "must": [
+            {
+              "wildcard": {
+                "shipping_address": "*California*"
+              }
+            },
+            {
+              "term": {
+                "payment_method": "PayPal"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "domain": "Customer Support Tickets",
+    "mapping": {
+      "properties": {
+        "ticket_id": {
+          "type": "keyword",
+          "description": "Unique identifier for the ticket"
+        },
+        "customer_id": {
+          "type": "keyword",
+          "description": "ID of the customer who submitted the ticket"
+        },
+        "subject": {
+          "type": "text",
+          "description": "Subject of the ticket"
+        },
+        "description": {
+          "type": "text",
+          "description": "Detailed description of the issue"
+        },
+        "status": {
+          "type": "keyword",
+          "description": "Status of the ticket (e.g., open, closed, pending)"
+        },
+        "priority": {
+          "type": "keyword",
+          "description": "Priority of the ticket (e.g., high, medium, low)"
+        },
+        "created_at": {
+          "type": "date",
+          "description": "Date and time the ticket was created"
+        },
+        "resolved_at": {
+          "type": "date",
+          "description": "Date and time the ticket was resolved"
+        }
+      },
+      "_meta": {
+        "description": "Index for customer support tickets"
+      }
+    },
+    "NLQ": "Find all high-priority tickets created in the last week that are still open.",
+    "query": {
+      "query": {
+        "bool": {
+          "must": [
+            {
+              "term": {
+                "priority": "high"
+              }
+            },
+            {
+              "term": {
+                "status": "open"
+              }
+            }
+          ],
+          "filter": {
+            "range": {
+              "created_at": {
+                "gte": "now-7d/d"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "domain": "Customer Support Tickets",
+    "mapping": {
+      "properties": {
+        "ticket_id": {
+          "type": "keyword",
+          "description": "Unique identifier for the ticket"
+        },
+        "customer_id": {
+          "type": "keyword",
+          "description": "ID of the customer who submitted the ticket"
+        },
+        "subject": {
+          "type": "text",
+          "description": "Subject of the ticket"
+        },
+        "description": {
+          "type": "text",
+          "description": "Detailed description of the issue"
+        },
+        "status": {
+          "type": "keyword",
+          "description": "Status of the ticket (e.g., open, closed, pending)"
+        },
+        "priority": {
+          "type": "keyword",
+          "description": "Priority of the ticket (e.g., high, medium, low)"
+        },
+        "created_at": {
+          "type": "date",
+          "description": "Date and time the ticket was created"
+        },
+        "resolved_at": {
+          "type": "date",
+          "description": "Date and time the ticket was resolved"
+        }
+      },
+      "_meta": {
+        "description": "Index for customer support tickets"
+      }
+    },
+    "NLQ": "Show me tickets from customer ID 12345.",
+    "query": {
+      "query": {
+        "term": {
+          "customer_id": "12345"
+        }
+      }
+    }
+  },
+  {
+    "domain": "E-commerce Customer Reviews",
+    "mapping": {
+      "properties": {
+        "review_id": {
+          "type": "keyword",
+          "description": "Unique identifier for each review"
+        },
+        "product_id": {
+          "type": "keyword",
+          "description": "ID of the product reviewed"
+        },
+        "customer_id": {
+          "type": "keyword",
+          "description": "ID of the customer who wrote the review"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Rating of the product (1-5 stars)"
+        },
+        "review_text": {
+          "type": "text",
+          "description": "Full text of the customer review"
+        },
+        "review_date": {
+          "type": "date",
+          "description": "Date the review was submitted"
+        },
+        "sentiment": {
+          "type": "keyword",
+          "description": "Sentiment analysis result (positive, negative, neutral)"
+        }
+      },
+      "_meta": {
+        "description": "Schema for e-commerce customer reviews"
+      }
+    },
+    "NLQ": "Find all reviews with a negative sentiment for product ID 'ABC1234'.",
+    "query": {
+      "query": {
+        "bool": {
+          "must": {
+            "term": {
+              "product_id": "ABC1234"
+            }
+          },
+          "filter": {
+            "term": {
+              "sentiment": "negative"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "domain": "E-commerce Customer Reviews",
+    "mapping": {
+      "properties": {
+        "review_id": {
+          "type": "keyword",
+          "description": "Unique identifier for each review"
+        },
+        "product_id": {
+          "type": "keyword",
+          "description": "ID of the product reviewed"
+        },
+        "customer_id": {
+          "type": "keyword",
+          "description": "ID of the customer who wrote the review"
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Rating of the product (1-5 stars)"
+        },
+        "review_text": {
+          "type": "text",
+          "description": "Full text of the customer review"
+        },
+        "review_date": {
+          "type": "date",
+          "description": "Date the review was submitted"
+        },
+        "sentiment": {
+          "type": "keyword",
+          "description": "Sentiment analysis result (positive, negative, neutral)"
+        }
+      },
+      "_meta": {
+        "description": "Schema for e-commerce customer reviews"
+      }
+    },
+    "NLQ": "Show reviews from the last month with a rating of 5 stars.",
+    "query": {
+      "query": {
+        "bool": {
+          "must": {
+            "term": {
+              "rating": 5
+            }
+          },
+          "filter": {
+            "range": {
+              "review_date": {
+                "gte": "now-1M/M"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "domain": "Blog Posts",
+    "mapping": {
+      "properties": {
+        "post_id": {
+          "type": "keyword",
+          "description": "Unique post identifier"
+        },
+        "title": {
+          "type": "text",
+          "description": "Title of the blog post"
+        },
+        "author": {
+          "type": "keyword",
+          "description": "Author of the blog post"
+        },
+        "published_date": {
+          "type": "date",
+          "description": "Date the post was published"
+        },
+        "tags": {
+          "type": "keyword",
+          "description": "Tags associated with the post"
+        },
+        "content": {
+          "type": "text",
+          "description": "Content of the blog post"
+        }
+      },
+      "_meta": {
+        "description": "Blog post data"
+      }
+    },
+    "NLQ": "Find all blog posts written by John Doe.",
+    "query": {
+      "query": {
+        "term": {
+          "author": "John Doe"
+        }
+      }
+    }
+  },
+  {
+    "domain": "Blog Posts",
+    "mapping": {
+      "properties": {
+        "post_id": {
+          "type": "keyword",
+          "description": "Unique post identifier"
+        },
+        "title": {
+          "type": "text",
+          "description": "Title of the blog post"
+        },
+        "author": {
+          "type": "keyword",
+          "description": "Author of the blog post"
+        },
+        "published_date": {
+          "type": "date",
+          "description": "Date the post was published"
+        },
+        "tags": {
+          "type": "keyword",
+          "description": "Tags associated with the post"
+        },
+        "content": {
+          "type": "text",
+          "description": "Content of the blog post"
+        }
+      },
+      "_meta": {
+        "description": "Blog post data"
+      }
+    },
+    "NLQ": "Show posts published in 2023 with the tag 'elasticsearch'.",
+    "query": {
+      "query": {
+        "bool": {
+          "must": [
+            {
+              "range": {
+                "published_date": {
+                  "gte": "2023-01-01",
+                  "lte": "2023-12-31"
+                }
+              }
+            },
+            {
+              "term": {
+                "tags": "elasticsearch"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+]

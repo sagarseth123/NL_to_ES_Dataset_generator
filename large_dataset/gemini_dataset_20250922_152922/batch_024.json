@@ -1,0 +1,349 @@
+[
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "product_name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category the product belongs to"
+          },
+          "price": {
+            "type": "double",
+            "description": "Price of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is currently in stock"
+          },
+          "rating": {
+            "type": "double",
+            "description": "Average customer rating"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the product"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all products in the electronics category with a rating above 4 stars.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "category": "electronics"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "rating": {
+                      "gt": 4
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me in-stock Apple products under $100.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "brand": "Apple"
+                  }
+                },
+                "filter": {
+                  "bool": {
+                    "must": [
+                      {
+                        "term": {
+                          "in_stock": true
+                        }
+                      },
+                      {
+                        "range": {
+                          "price": {
+                            "lte": 100
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique ticket identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., open, closed, pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority level of the ticket (e.g., high, medium, low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          }
+        },
+        "_meta": {
+          "description": "Customer support tickets database"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets created in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "high"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me all open tickets related to billing issues.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "status": "open"
+                    }
+                  },
+                  {
+                    "match": {
+                      "description": "billing"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "product_name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category of the product"
+          },
+          "price": {
+            "type": "float",
+            "description": "Price of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is in stock"
+          },
+          "rating": {
+            "type": "float",
+            "description": "Average customer rating"
+          },
+          "description": {
+            "type": "text",
+            "description": "Product description"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all products in the 'Electronics' category with a price less than $100.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "category": "Electronics"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "price": {
+                      "lt": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show products from the brand 'Samsung' that have a rating greater than 4.5.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "brand": "Samsung"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "rating": {
+                      "gt": 4.5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique ticket identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., Open, Closed, Pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority of the ticket (e.g., High, Medium, Low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          }
+        },
+        "_meta": {
+          "description": "Customer support ticket management system"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all open tickets with high priority submitted in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "High"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show tickets related to 'payment issues' from customer with ID '12345'.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "customer_id": "12345"
+                  },
+                  "match": {
+                    "description": "payment issues"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

@@ -1,0 +1,347 @@
+[
+  [
+    {
+      "domain": "E-commerce Customer Reviews",
+      "mapping": {
+        "properties": {
+          "review_id": {
+            "type": "keyword",
+            "description": "Unique identifier for each review"
+          },
+          "product_id": {
+            "type": "keyword",
+            "description": "ID of the product reviewed"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who wrote the review"
+          },
+          "rating": {
+            "type": "integer",
+            "description": "Star rating (1-5)"
+          },
+          "review_text": {
+            "type": "text",
+            "description": "The actual review text"
+          },
+          "review_date": {
+            "type": "date",
+            "description": "Date of the review"
+          },
+          "helpful_votes": {
+            "type": "integer",
+            "description": "Number of helpful votes"
+          }
+        },
+        "_meta": {
+          "description": "Collection of customer reviews for e-commerce products"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Show reviews for product with ID 'ABC123XYZ' rated 4 stars or higher.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "product_id": "ABC123XYZ"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "rating": {
+                      "gte": 4
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Find reviews from the last month with more than 10 helpful votes.",
+          "query": {
+            "query": {
+              "bool": {
+                "filter": [
+                  {
+                    "range": {
+                      "review_date": {
+                        "gte": "now-1M/M"
+                      }
+                    }
+                  },
+                  {
+                    "range": {
+                      "helpful_votes": {
+                        "gt": 10
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Flight Bookings",
+      "mapping": {
+        "properties": {
+          "booking_id": {
+            "type": "keyword",
+            "description": "Unique booking reference"
+          },
+          "flight_number": {
+            "type": "keyword",
+            "description": "Airline and flight number"
+          },
+          "departure_airport": {
+            "type": "keyword",
+            "description": "Departure airport code"
+          },
+          "arrival_airport": {
+            "type": "keyword",
+            "description": "Arrival airport code"
+          },
+          "departure_date": {
+            "type": "date",
+            "description": "Departure date"
+          },
+          "arrival_date": {
+            "type": "date",
+            "description": "Arrival date"
+          },
+          "passenger_name": {
+            "type": "text",
+            "description": "Passenger's name"
+          }
+        },
+        "_meta": {
+          "description": "Data on flight bookings"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all flights from JFK to LAX on January 1st, 2024.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "departure_airport": "JFK"
+                    }
+                  },
+                  {
+                    "term": {
+                      "arrival_airport": "LAX"
+                    }
+                  },
+                  {
+                    "term": {
+                      "departure_date": "2024-01-01"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show bookings for passenger 'John Doe'.",
+          "query": {
+            "query": {
+              "match": {
+                "passenger_name": "John Doe"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "price": {
+            "type": "double",
+            "description": "Price of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category of the product"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is in stock"
+          },
+          "rating": {
+            "type": "float",
+            "description": "Average customer rating"
+          },
+          "reviews_count": {
+            "type": "integer",
+            "description": "Number of customer reviews"
+          }
+        },
+        "_meta": {
+          "version": "1.0"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find products from Apple with at least 4 stars rating and more than 100 reviews.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "brand": "Apple"
+                    }
+                  },
+                  {
+                    "range": {
+                      "rating": {
+                        "gte": 4
+                      }
+                    }
+                  },
+                  {
+                    "range": {
+                      "reviews_count": {
+                        "gt": 100
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me all in-stock laptops under $1000.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "in_stock": true
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "price": {
+                      "lte": 1000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Library Catalog",
+      "mapping": {
+        "properties": {
+          "book_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the book"
+          },
+          "title": {
+            "type": "text",
+            "description": "Title of the book"
+          },
+          "author": {
+            "type": "text",
+            "description": "Author of the book"
+          },
+          "isbn": {
+            "type": "keyword",
+            "description": "ISBN of the book"
+          },
+          "publication_year": {
+            "type": "integer",
+            "description": "Year of publication"
+          },
+          "genre": {
+            "type": "keyword",
+            "description": "Genre of the book"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Indicates if the book is available"
+          }
+        },
+        "_meta": {
+          "schema_version": "2.1"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all books by Jane Austen that are currently available.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "author": "Jane Austen"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "available": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "What books in the science fiction genre were published after 2010?",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "genre": "science fiction"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "publication_year": {
+                      "gt": 2010
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

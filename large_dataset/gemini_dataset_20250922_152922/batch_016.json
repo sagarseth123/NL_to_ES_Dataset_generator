@@ -1,0 +1,166 @@
+[
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "product_name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category of the product"
+          },
+          "price": {
+            "type": "double",
+            "description": "Price of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "rating": {
+            "type": "float",
+            "description": "Average customer rating"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is currently in stock"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all products in the electronics category with a price less than $100.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "category": "electronics"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "price": {
+                      "lt": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me products with a rating greater than 4.5 and are currently in stock.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "range": {
+                      "rating": {
+                        "gt": 4.5
+                      }
+                    }
+                  },
+                  {
+                    "term": {
+                      "in_stock": true
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique ticket identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the support ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., open, closed, pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority level of the ticket (e.g., high, medium, low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          }
+        },
+        "_meta": {
+          "description": "Customer support ticket tracking system"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all open tickets with high priority submitted in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "status": "open"
+                    }
+                  },
+                  {
+                    "term": {
+                      "priority": "high"
+                    }
+                  }
+                ],
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me tickets from customer ID 12345.",
+          "query": {
+            "query": {
+              "term": {
+                "customer_id": "12345"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

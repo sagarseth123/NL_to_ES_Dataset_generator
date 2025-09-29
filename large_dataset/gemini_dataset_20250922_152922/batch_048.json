@@ -1,0 +1,346 @@
+[
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "price": {
+            "type": "double",
+            "description": "Price of the product"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the product"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is currently in stock"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category the product belongs to"
+          },
+          "reviews": {
+            "type": "integer",
+            "description": "Number of customer reviews"
+          },
+          "average_rating": {
+            "type": "double",
+            "description": "Average customer rating"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all products from Nike with more than 100 reviews.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "brand": "Nike"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "reviews": {
+                      "gt": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me products in the 'Clothing' category that cost less than $50 and are in stock.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "category": "Clothing"
+                  }
+                },
+                "filter": {
+                  "bool": {
+                    "must": [
+                      {
+                        "range": {
+                          "price": {
+                            "lt": 50
+                          }
+                        }
+                      },
+                      {
+                        "term": {
+                          "in_stock": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Blog Posts",
+      "mapping": {
+        "properties": {
+          "post_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the blog post"
+          },
+          "title": {
+            "type": "text",
+            "description": "Title of the blog post"
+          },
+          "author": {
+            "type": "keyword",
+            "description": "Author of the blog post"
+          },
+          "content": {
+            "type": "text",
+            "description": "Content of the blog post"
+          },
+          "publish_date": {
+            "type": "date",
+            "description": "Date the blog post was published"
+          },
+          "tags": {
+            "type": "keyword",
+            "description": "Tags associated with the blog post"
+          }
+        },
+        "_meta": {
+          "description": "Blog post index"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all blog posts by John Doe published after January 1st, 2023.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "author": "John Doe"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "publish_date": {
+                      "gt": "2023-01-01"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me blog posts that contain the words 'machine learning' and are tagged with 'AI'.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "match": {
+                      "content": "machine learning"
+                    }
+                  },
+                  {
+                    "term": {
+                      "tags": "AI"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "product_name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Product category"
+          },
+          "price": {
+            "type": "double",
+            "description": "Price of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is in stock"
+          },
+          "rating": {
+            "type": "float",
+            "description": "Average customer rating"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed product description"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all products in the 'Electronics' category with a price less than $100.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "category": "Electronics"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "price": {
+                      "lt": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show products with a rating greater than 4.5 and are currently in stock.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "range": {
+                    "rating": {
+                      "gt": 4.5
+                    }
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "in_stock": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique ticket identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Ticket subject"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed ticket description"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Ticket status (e.g., Open, Closed, Pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Ticket priority (e.g., High, Medium, Low)"
+          },
+          "created_date": {
+            "type": "date",
+            "description": "Date the ticket was created"
+          }
+        },
+        "_meta": {
+          "description": "Customer support tickets database"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all open tickets with high priority created in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "High"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "created_date": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show tickets related to billing issues from customer with ID 12345.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "description": "billing"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

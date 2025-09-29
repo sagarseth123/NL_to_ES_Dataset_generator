@@ -1,0 +1,144 @@
+[
+  [
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the ticket"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., open, closed, pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority of the ticket (e.g., high, medium, low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          }
+        },
+        "_meta": {
+          "description": "Customer support tickets database"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets that are still open.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "high"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "status": "open"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me tickets from customer with ID 12345.",
+          "query": {
+            "query": {
+              "term": {
+                "customer_id": "12345"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword",
+            "description": "Unique order ID"
+          },
+          "customer_name": {
+            "type": "text",
+            "description": "Name of the customer"
+          },
+          "order_date": {
+            "type": "date",
+            "description": "Date of the order"
+          },
+          "total_amount": {
+            "type": "double",
+            "description": "Total amount of the order"
+          },
+          "shipping_address": {
+            "type": "text",
+            "description": "Shipping address"
+          },
+          "payment_method": {
+            "type": "keyword",
+            "description": "Payment method used"
+          },
+          "order_status": {
+            "type": "keyword",
+            "description": "Status of the order (e.g., pending, shipped, delivered)"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce order database"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all orders placed in the last week.",
+          "query": {
+            "query": {
+              "range": {
+                "order_date": {
+                  "gte": "now-7d/d"
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "What orders were paid with PayPal and are still pending?",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "payment_method": "PayPal"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "order_status": "pending"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

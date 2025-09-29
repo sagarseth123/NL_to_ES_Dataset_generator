@@ -1,0 +1,21 @@
+{
+  "generation_info": {
+    "timestamp": "2025-09-22T15:03:30.849219",
+    "model_used": "gemini-2.0-flash-exp",
+    "target_samples": 10000,
+    "successful_samples": 0,
+    "success_rate": 0.0,
+    "total_time_minutes": 0.010049053033192952,
+    "examples_per_prompt": 2,
+    "batch_size": 50,
+    "num_batches": 200
+  },
+  "files_generated": {
+    "batch_files": [],
+    "final_dataset": null
+  },
+  "statistics": {
+    "avg_samples_per_batch": 0.0,
+    "avg_time_per_sample": 0.6029551029205322
+  }
+}

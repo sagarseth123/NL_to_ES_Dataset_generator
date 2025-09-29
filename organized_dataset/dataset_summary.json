@@ -1,0 +1,45 @@
+{
+  "total_samples": 20,
+  "total_nlq_pairs": 40,
+  "train_samples": 16,
+  "test_samples": 4,
+  "train_pairs": 32,
+  "test_pairs": 8,
+  "train_split": 0.8,
+  "domain_distribution": {
+    "E-commerce Orders": 8,
+    "Customer Support Tickets": 6,
+    "Blog Posts": 2,
+    "E-commerce Customer Reviews": 2,
+    "Flight Bookings": 2
+  },
+  "query_type_distribution": {
+    "bool": 30,
+    "match": 2,
+    "term": 4,
+    "range": 4
+  },
+  "files_created": {
+    "train_dataset": "train_dataset.json",
+    "test_dataset": "test_dataset.json",
+    "train_pairs": "train_pairs.json",
+    "test_pairs": "test_pairs.json"
+  },
+  "errors": [
+    "Sample generation_summary_0: Missing required field 'domain'",
+    "Sample generation_summary_0: Missing required field 'mapping'",
+    "Sample generation_summary_0: Missing required field 'NLQs'"
+  ],
+  "warnings": [],
+  "statistics": {
+    "valid_samples": 20,
+    "total_nlqs": 40,
+    "domain_E-commerce Customer Reviews": 2,
+    "domain_Flight Bookings": 2,
+    "domain_E-commerce Orders": 8,
+    "domain_Blog Posts": 2,
+    "domain_Customer Support Tickets": 6
+  },
+  "error_count": 3,
+  "warning_count": 0
+}

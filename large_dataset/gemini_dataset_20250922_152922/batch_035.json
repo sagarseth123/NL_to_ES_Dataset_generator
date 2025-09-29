@@ -1,0 +1,339 @@
+[
+  [
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword"
+          },
+          "customer_id": {
+            "type": "keyword"
+          },
+          "order_date": {
+            "type": "date"
+          },
+          "total_amount": {
+            "type": "double"
+          },
+          "shipping_address": {
+            "type": "text"
+          },
+          "order_status": {
+            "type": "keyword"
+          },
+          "payment_method": {
+            "type": "keyword"
+          }
+        },
+        "_meta": "E-commerce Orders"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all orders placed by customer 1234.",
+          "query": {
+            "query": {
+              "term": {
+                "customer_id": "1234"
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show orders with a total amount greater than $100 and shipped to California.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "shipping_address": "California"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Library Books",
+      "mapping": {
+        "properties": {
+          "book_id": {
+            "type": "keyword"
+          },
+          "title": {
+            "type": "text"
+          },
+          "author": {
+            "type": "text"
+          },
+          "publication_year": {
+            "type": "integer"
+          },
+          "genre": {
+            "type": "keyword"
+          },
+          "available": {
+            "type": "boolean"
+          }
+        },
+        "_meta": "Library Books"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all books by Jane Austen that are currently available.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "author": "Jane Austen"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "available": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "List all science fiction books published after 2010.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "genre": "science fiction"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "publication_year": {
+                      "gt": 2010
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Social Media Posts",
+      "mapping": {
+        "properties": {
+          "post_id": {
+            "type": "keyword"
+          },
+          "user_id": {
+            "type": "keyword"
+          },
+          "post_date": {
+            "type": "date"
+          },
+          "text": {
+            "type": "text"
+          },
+          "hashtags": {
+            "type": "keyword"
+          },
+          "likes": {
+            "type": "integer"
+          }
+        },
+        "_meta": "Social Media Posts"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all posts containing the hashtag #travel.",
+          "query": {
+            "query": {
+              "term": {
+                "hashtags": "#travel"
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show posts from user 123 with more than 100 likes.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "user_id": "123"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "likes": {
+                      "gt": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword",
+            "description": "Unique order identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "Unique customer identifier"
+          },
+          "order_date": {
+            "type": "date",
+            "description": "Date of order placement"
+          },
+          "shipping_address": {
+            "type": "text",
+            "description": "Shipping address"
+          },
+          "total_amount": {
+            "type": "double",
+            "description": "Total amount of the order"
+          },
+          "order_status": {
+            "type": "keyword",
+            "description": "Status of the order (e.g., pending, shipped, delivered)"
+          },
+          "payment_method": {
+            "type": "keyword",
+            "description": "Payment method used"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce order data"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all orders placed in the last week.",
+          "query": {
+            "query": {
+              "range": {
+                "order_date": {
+                  "gte": "now-7d/d"
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show orders with a total amount greater than $100 and shipped using credit card.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "range": {
+                      "total_amount": {
+                        "gt": 100
+                      }
+                    }
+                  },
+                  {
+                    "term": {
+                      "payment_method": "credit card"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Library Books",
+      "mapping": {
+        "properties": {
+          "isbn": {
+            "type": "keyword",
+            "description": "International Standard Book Number"
+          },
+          "title": {
+            "type": "text",
+            "description": "Title of the book"
+          },
+          "author": {
+            "type": "text",
+            "description": "Author of the book"
+          },
+          "genre": {
+            "type": "keyword",
+            "description": "Genre of the book"
+          },
+          "publication_year": {
+            "type": "integer",
+            "description": "Year of publication"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Indicates if the book is currently available"
+          }
+        },
+        "_meta": {
+          "description": "Library book catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all books by Jane Austen that are currently available.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "author": "Jane Austen"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "available": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show books in the science fiction genre published after 2010.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "genre": "science fiction"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "publication_year": {
+                      "gt": 2010
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

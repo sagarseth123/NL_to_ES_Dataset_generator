@@ -1,0 +1,141 @@
+[
+  [
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the ticket"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the support ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., open, closed, pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority level of the ticket (e.g., high, medium, low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          },
+          "resolved_at": {
+            "type": "date",
+            "description": "Date and time the ticket was resolved"
+          }
+        },
+        "_meta": "Customer Support Tickets"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets that are still open.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "high"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "status": "open"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me tickets created in the last week with the subject containing 'payment'.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "subject": "payment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword",
+            "description": "Unique order identifier"
+          },
+          "customer_name": {
+            "type": "text",
+            "description": "Name of the customer"
+          },
+          "order_date": {
+            "type": "date",
+            "description": "Order placement date"
+          },
+          "total_amount": {
+            "type": "double",
+            "description": "Total amount of the order"
+          },
+          "shipping_address": {
+            "type": "text",
+            "description": "Shipping address"
+          },
+          "payment_method": {
+            "type": "keyword",
+            "description": "Payment method used"
+          },
+          "order_status": {
+            "type": "keyword",
+            "description": "Status of the order (e.g., processing, shipped, delivered)"
+          }
+        },
+        "_meta": "E-commerce Orders"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Retrieve all orders placed by John Doe.",
+          "query": {
+            "query": {
+              "match": {
+                "customer_name": "John Doe"
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Find orders with a total amount greater than $100 and shipped via UPS.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "wildcard": {
+                    "shipping_address": "*UPS*"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

@@ -1,0 +1,168 @@
+[
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "product_name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category the product belongs to"
+          },
+          "price": {
+            "type": "float",
+            "description": "Price of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "rating": {
+            "type": "float",
+            "description": "Average customer rating"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is currently in stock"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the product"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all products in the 'Electronics' category with a rating greater than 4.5.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "category": "Electronics"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "rating": {
+                      "gt": 4.5
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me all Apple products that are in stock.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "brand": "Apple"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "in_stock": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique ticket identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., Open, Closed, Resolved)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority of the ticket (e.g., High, Medium, Low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          }
+        },
+        "_meta": {
+          "description": "Customer support ticket database"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets that are still open.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "High"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "status": "Open"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me all tickets from customer ID 12345 submitted in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "customer_id": "12345"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

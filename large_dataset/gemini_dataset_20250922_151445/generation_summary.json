@@ -1,0 +1,23 @@
+{
+  "generation_info": {
+    "timestamp": "2025-09-22T15:15:32.443134",
+    "model_used": "gemini-1.5-flash",
+    "target_samples": 5,
+    "successful_samples": 5,
+    "success_rate": 100.0,
+    "total_time_minutes": 0.7858477155367534,
+    "examples_per_prompt": 2,
+    "batch_size": 5,
+    "num_batches": 1
+  },
+  "files_generated": {
+    "batch_files": [
+      "batch_001.json"
+    ],
+    "final_dataset": "complete_dataset.json"
+  },
+  "statistics": {
+    "avg_samples_per_batch": 5.0,
+    "avg_time_per_sample": 9.430176401138306
+  }
+}

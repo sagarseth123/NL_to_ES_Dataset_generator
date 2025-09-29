@@ -1,0 +1,770 @@
+[
+  [
+    {
+      "domain": "E-commerce Customer Reviews",
+      "mapping": {
+        "properties": {
+          "review_id": {
+            "type": "keyword",
+            "description": "Unique identifier for each review"
+          },
+          "product_id": {
+            "type": "keyword",
+            "description": "ID of the product reviewed"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who wrote the review"
+          },
+          "rating": {
+            "type": "integer",
+            "description": "Rating of the product (1-5 stars)"
+          },
+          "review_text": {
+            "type": "text",
+            "description": "Full text of the customer review"
+          },
+          "review_date": {
+            "type": "date",
+            "description": "Date the review was submitted"
+          },
+          "sentiment": {
+            "type": "keyword",
+            "description": "Sentiment analysis result (positive, negative, neutral)"
+          }
+        },
+        "_meta": {
+          "description": "Schema for e-commerce customer reviews"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all reviews with a negative sentiment for product ID 'ABC1234'.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "product_id": "ABC1234"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "sentiment": "negative"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show reviews from the last month with a rating of 5 stars.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "rating": 5
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "review_date": {
+                      "gte": "now-1M/M"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Flight Bookings",
+      "mapping": {
+        "properties": {
+          "booking_id": {
+            "type": "keyword",
+            "description": "Unique booking ID"
+          },
+          "departure_city": {
+            "type": "keyword",
+            "description": "Departure city"
+          },
+          "arrival_city": {
+            "type": "keyword",
+            "description": "Arrival city"
+          },
+          "departure_date": {
+            "type": "date",
+            "description": "Departure date"
+          },
+          "arrival_date": {
+            "type": "date",
+            "description": "Arrival date"
+          },
+          "airline": {
+            "type": "keyword",
+            "description": "Airline name"
+          },
+          "price": {
+            "type": "double",
+            "description": "Ticket price"
+          }
+        },
+        "_meta": {
+          "description": "Schema for flight bookings"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find flights from New York to London departing on 2024-03-15.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "departure_city": "New York"
+                    }
+                  },
+                  {
+                    "term": {
+                      "arrival_city": "London"
+                    }
+                  },
+                  {
+                    "term": {
+                      "departure_date": "2024-03-15"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show all flights to Paris within the next week, sorted by price.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "arrival_city": "Paris"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "departure_date": {
+                      "gte": "now",
+                      "lte": "now+7d/d"
+                    }
+                  }
+                }
+              }
+            },
+            "sort": [
+              {
+                "price": {
+                  "order": "asc"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword",
+            "description": "Unique order identifier"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "Unique customer identifier"
+          },
+          "order_date": {
+            "type": "date",
+            "description": "Date of order placement"
+          },
+          "shipping_address": {
+            "type": "text",
+            "description": "Shipping address"
+          },
+          "total_amount": {
+            "type": "double",
+            "description": "Total amount of the order"
+          },
+          "order_status": {
+            "type": "keyword",
+            "description": "Status of the order (e.g., pending, shipped, delivered)"
+          },
+          "payment_method": {
+            "type": "keyword",
+            "description": "Payment method used"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce order data"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all orders placed in the last week.",
+          "query": {
+            "query": {
+              "range": {
+                "order_date": {
+                  "gte": "now-7d/d"
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show orders with a total amount greater than $100 and shipped via FedEx.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "range": {
+                      "total_amount": {
+                        "gt": 100
+                      }
+                    }
+                  },
+                  {
+                    "term": {
+                      "shipping_address": "FedEx"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Blog Posts",
+      "mapping": {
+        "properties": {
+          "post_id": {
+            "type": "keyword",
+            "description": "Unique post identifier"
+          },
+          "title": {
+            "type": "text",
+            "description": "Title of the blog post"
+          },
+          "author": {
+            "type": "keyword",
+            "description": "Author of the blog post"
+          },
+          "published_date": {
+            "type": "date",
+            "description": "Date the post was published"
+          },
+          "tags": {
+            "type": "keyword",
+            "description": "Tags associated with the post"
+          },
+          "content": {
+            "type": "text",
+            "description": "Content of the blog post"
+          }
+        },
+        "_meta": {
+          "description": "Blog post data"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all blog posts written by John Doe.",
+          "query": {
+            "query": {
+              "term": {
+                "author": "John Doe"
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show posts published in 2023 with the tag 'elasticsearch'.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "range": {
+                      "published_date": {
+                        "gte": "2023-01-01",
+                        "lte": "2023-12-31"
+                      }
+                    }
+                  },
+                  {
+                    "term": {
+                      "tags": "elasticsearch"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword"
+          },
+          "customer_id": {
+            "type": "keyword"
+          },
+          "subject": {
+            "type": "text"
+          },
+          "description": {
+            "type": "text"
+          },
+          "status": {
+            "type": "keyword"
+          },
+          "priority": {
+            "type": "keyword"
+          },
+          "created_at": {
+            "type": "date"
+          }
+        },
+        "_meta": "Customer Support Tickets"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets that are still open.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "high"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "status": "open"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me all tickets from customer 12345 submitted in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "customer_id": "12345"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword"
+          },
+          "customer_name": {
+            "type": "text"
+          },
+          "order_date": {
+            "type": "date"
+          },
+          "total_amount": {
+            "type": "double"
+          },
+          "shipping_address": {
+            "type": "text"
+          },
+          "order_status": {
+            "type": "keyword"
+          },
+          "payment_method": {
+            "type": "keyword"
+          }
+        },
+        "_meta": "E-commerce Orders"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all orders placed by John Doe.",
+          "query": {
+            "query": {
+              "match": {
+                "customer_name": "John Doe"
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Get all orders with a total amount greater than $100 that were shipped to California.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "shipping_address": "California"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword"
+          },
+          "customer_id": {
+            "type": "keyword"
+          },
+          "subject": {
+            "type": "text"
+          },
+          "description": {
+            "type": "text"
+          },
+          "status": {
+            "type": "keyword"
+          },
+          "priority": {
+            "type": "keyword"
+          },
+          "creation_date": {
+            "type": "date"
+          }
+        },
+        "_meta": "Customer Support Tickets"
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets from customer 1234.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "customer_id": "1234"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "priority": "high"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me open tickets related to payment issues created in the last week.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "description": "payment issue"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "creation_date": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                },
+                "must_not": {
+                  "term": {
+                    "status": "closed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword"
+          },
+          "customer_name": {
+            "type": "text"
+          },
+          "order_date": {
+            "type": "date"
+          },
+          "total_amount": {
+            "type": "double"
+          },
+          "shipping_address": {
+            "type": "text"
+          },
+          "order_status": {
+            "type": "keyword"
+          },
+          "payment_method": {
+            "type": "keyword"
+          }
+        },
+        "_meta": "E-commerce Orders"
+      },
+      "NLQs": [
+        {
+          "NLQ": "What were the total sales for orders placed in March 2024?",
+          "query": {
+            "query": {
+              "range": {
+                "order_date": {
+                  "gte": "2024-03-01",
+                  "lte": "2024-03-31"
+                }
+              }
+            },
+            "aggs": {
+              "total_sales": {
+                "sum": {
+                  "field": "total_amount"
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Find all orders shipped to California that used PayPal.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "wildcard": {
+                      "shipping_address": "*California*"
+                    }
+                  },
+                  {
+                    "term": {
+                      "payment_method": "PayPal"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the ticket"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., open, closed, pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority of the ticket (e.g., high, medium, low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          },
+          "resolved_at": {
+            "type": "date",
+            "description": "Date and time the ticket was resolved"
+          }
+        },
+        "_meta": {
+          "description": "Index for customer support tickets"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets created in the last week that are still open.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "priority": "high"
+                    }
+                  },
+                  {
+                    "term": {
+                      "status": "open"
+                    }
+                  }
+                ],
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me tickets from customer ID 12345.",
+          "query": {
+            "query": {
+              "term": {
+                "customer_id": "12345"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "E-commerce Orders",
+      "mapping": {
+        "properties": {
+          "order_id": {
+            "type": "keyword",
+            "description": "Unique order ID"
+          },
+          "customer_email": {
+            "type": "keyword",
+            "description": "Customer's email address"
+          },
+          "order_date": {
+            "type": "date",
+            "description": "Order placement date"
+          },
+          "total_amount": {
+            "type": "double",
+            "description": "Total order amount"
+          },
+          "shipping_address": {
+            "type": "text",
+            "description": "Shipping address"
+          },
+          "order_status": {
+            "type": "keyword",
+            "description": "Order status (e.g., pending, shipped, delivered)"
+          },
+          "payment_method": {
+            "type": "keyword",
+            "description": "Payment method used"
+          }
+        },
+        "_meta": {
+          "description": "Index for e-commerce orders"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all orders placed by john.doe@example.com after January 1st, 2024.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "customer_email": "john.doe@example.com"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "order_date": {
+                      "gte": "2024-01-01||/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "What orders have a total amount greater than $100 and are still pending?",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "order_status": "pending"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "total_amount": {
+                      "gt": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

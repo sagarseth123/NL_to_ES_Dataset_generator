@@ -1,0 +1,183 @@
+[
+  [
+    {
+      "domain": "E-commerce Products",
+      "mapping": {
+        "properties": {
+          "product_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the product"
+          },
+          "name": {
+            "type": "text",
+            "description": "Name of the product"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the product"
+          },
+          "brand": {
+            "type": "keyword",
+            "description": "Brand of the product"
+          },
+          "price": {
+            "type": "double",
+            "description": "Price of the product"
+          },
+          "category": {
+            "type": "keyword",
+            "description": "Category the product belongs to"
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "Indicates if the product is currently in stock"
+          },
+          "rating": {
+            "type": "float",
+            "description": "Average customer rating"
+          },
+          "reviews_count": {
+            "type": "integer",
+            "description": "Number of customer reviews"
+          }
+        },
+        "_meta": {
+          "description": "E-commerce product catalog"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find products with a rating greater than 4.5 and more than 100 reviews.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "range": {
+                      "rating": {
+                        "gt": 4.5
+                      }
+                    }
+                  },
+                  {
+                    "range": {
+                      "reviews_count": {
+                        "gt": 100
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me all in-stock Nike shoes.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "brand": "Nike"
+                    }
+                  },
+                  {
+                    "term": {
+                      "in_stock": true
+                    }
+                  },
+                  {
+                    "term": {
+                      "category": "shoes"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Blog Posts",
+      "mapping": {
+        "properties": {
+          "post_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the blog post"
+          },
+          "title": {
+            "type": "text",
+            "description": "Title of the blog post"
+          },
+          "content": {
+            "type": "text",
+            "description": "Content of the blog post"
+          },
+          "author": {
+            "type": "keyword",
+            "description": "Author of the blog post"
+          },
+          "published_date": {
+            "type": "date",
+            "description": "Date the blog post was published"
+          },
+          "tags": {
+            "type": "keyword",
+            "description": "Tags associated with the blog post"
+          }
+        },
+        "_meta": {
+          "description": "Blog post index"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all blog posts written by John Doe published after January 1st, 2023.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "author": "John Doe"
+                    }
+                  },
+                  {
+                    "range": {
+                      "published_date": {
+                        "gt": "2023-01-01"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show me blog posts with the tag 'elasticsearch' that mention 'query DSL'.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": [
+                  {
+                    "term": {
+                      "tags": "elasticsearch"
+                    }
+                  },
+                  {
+                    "match": {
+                      "content": "query DSL"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

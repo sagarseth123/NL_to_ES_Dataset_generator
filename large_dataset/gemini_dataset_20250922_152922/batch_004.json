@@ -1,0 +1,159 @@
+[
+  [
+    {
+      "domain": "Customer Support Tickets",
+      "mapping": {
+        "properties": {
+          "ticket_id": {
+            "type": "keyword",
+            "description": "Unique identifier for the support ticket"
+          },
+          "customer_id": {
+            "type": "keyword",
+            "description": "ID of the customer who submitted the ticket"
+          },
+          "subject": {
+            "type": "text",
+            "description": "Subject of the support ticket"
+          },
+          "description": {
+            "type": "text",
+            "description": "Detailed description of the issue"
+          },
+          "status": {
+            "type": "keyword",
+            "description": "Status of the ticket (e.g., open, closed, pending)"
+          },
+          "priority": {
+            "type": "keyword",
+            "description": "Priority of the ticket (e.g., high, medium, low)"
+          },
+          "created_at": {
+            "type": "date",
+            "description": "Date and time the ticket was created"
+          },
+          "resolved_at": {
+            "type": "date",
+            "description": "Date and time the ticket was resolved"
+          }
+        },
+        "_meta": {
+          "description": "Schema for customer support tickets"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all high-priority tickets that are still open.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "priority": "high"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "Show tickets created in the last week from customer with ID 1234.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "customer_id": "1234"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "created_at": {
+                      "gte": "now-7d/d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "domain": "Library Books",
+      "mapping": {
+        "properties": {
+          "isbn": {
+            "type": "keyword",
+            "description": "International Standard Book Number"
+          },
+          "title": {
+            "type": "text",
+            "description": "Title of the book"
+          },
+          "author": {
+            "type": "text",
+            "description": "Author of the book"
+          },
+          "genre": {
+            "type": "keyword",
+            "description": "Genre of the book"
+          },
+          "publication_year": {
+            "type": "integer",
+            "description": "Year of publication"
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Indicates if the book is currently available"
+          }
+        },
+        "_meta": {
+          "description": "Schema for library books"
+        }
+      },
+      "NLQs": [
+        {
+          "NLQ": "Find all books written by Stephen King that are available.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "match": {
+                    "author": "Stephen King"
+                  }
+                },
+                "filter": {
+                  "term": {
+                    "available": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "NLQ": "List fantasy books published after 2010.",
+          "query": {
+            "query": {
+              "bool": {
+                "must": {
+                  "term": {
+                    "genre": "fantasy"
+                  }
+                },
+                "filter": {
+                  "range": {
+                    "publication_year": {
+                      "gt": 2010
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+]

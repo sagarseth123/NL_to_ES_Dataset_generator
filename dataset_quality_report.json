@@ -1,0 +1,250 @@
+{
+  "summary": {
+    "total_issues": 1799,
+    "issue_categories": 8,
+    "stats": {
+      "text_analysis_issues": 1004,
+      "field_type_mismatches": 16,
+      "term_numeric_issues": 10,
+      "boolean_logic_issues": 18,
+      "date_issues": 9
+    }
+  },
+  "issues_by_category": {
+    "case_sensitivity": {
+      "count": 1622,
+      "examples": [
+        {
+          "sample_id": "train_dataset_1_nlq_0",
+          "issue": "Case-sensitive term query: IT",
+          "nlq": "Find all active employees in the IT department earning more than 70000."
+        },
+        {
+          "sample_id": "train_dataset_6_nlq_0",
+          "issue": "Case-sensitive term query: billing",
+          "nlq": "Find all 'Open' tickets related to 'billing' for customer 'CUST001'."
+        },
+        {
+          "sample_id": "train_dataset_6_nlq_0",
+          "issue": "Case-sensitive term query: CUST001",
+          "nlq": "Find all 'Open' tickets related to 'billing' for customer 'CUST001'."
+        },
+        {
+          "sample_id": "train_dataset_6_nlq_2",
+          "issue": "Case-sensitive term query: AGENT005",
+          "nlq": "List all tickets assigned to 'AGENT005' concerning 'Product X' with 'bug' in their subject or descri"
+        },
+        {
+          "sample_id": "train_dataset_9_nlq_0",
+          "issue": "Case-sensitive term query: EUR",
+          "nlq": "Show orders placed in January 2023 with a total amount greater than 100 EUR."
+        }
+      ]
+    },
+    "field_type_mismatch": {
+      "count": 16,
+      "examples": [
+        {
+          "sample_id": "train_dataset_8_nlq_0",
+          "issue": "keyword field with match query",
+          "pattern": "\"match\":\\s*{\\s*\"category\":"
+        },
+        {
+          "sample_id": "train_dataset_95_nlq_0",
+          "issue": "keyword field with match query",
+          "pattern": "\"match\":\\s*{\\s*\"category\":"
+        },
+        {
+          "sample_id": "train_dataset_164_nlq_0",
+          "issue": "keyword field with match query",
+          "pattern": "\"match\":\\s*{\\s*\"category\":"
+        },
+        {
+          "sample_id": "train_dataset_622_nlq_2",
+          "issue": "keyword field with match query",
+          "pattern": "\"match\":\\s*{\\s*\"category\":"
+        },
+        {
+          "sample_id": "train_dataset_649_nlq_0",
+          "issue": "keyword field with match query",
+          "pattern": "\"match\":\\s*{\\s*\"category\":"
+        }
+      ]
+    },
+    "term_numeric": {
+      "count": 10,
+      "examples": [
+        {
+          "sample_id": "train_dataset_8_nlq_1",
+          "issue": "Using term query for numeric field: \"term\":\\s*{\\s*\"price\":\\s*\\d+",
+          "query_snippet": "\"term\": {\"price\": 0"
+        },
+        {
+          "sample_id": "train_dataset_78_nlq_3",
+          "issue": "Using term query for numeric field: \"term\":\\s*{\\s*\"price\":\\s*\\d+",
+          "query_snippet": "\"term\": {\"price\": 750000"
+        },
+        {
+          "sample_id": "train_dataset_678_nlq_1",
+          "issue": "Using term query for numeric field: \"term\":\\s*{\\s*\"price\":\\s*\\d+",
+          "query_snippet": "\"term\": {\"price\": 0"
+        },
+        {
+          "sample_id": "train_dataset_899_nlq_2",
+          "issue": "Using term query for numeric field: \"term\":\\s*{\\s*\"price\":\\s*\\d+",
+          "query_snippet": "\"term\": {\"price\": 0"
+        },
+        {
+          "sample_id": "train_dataset_1111_nlq_1",
+          "issue": "Using term query for numeric field: \"term\":\\s*{\\s*\"price\":\\s*\\d+",
+          "query_snippet": "\"term\": {\"price\": 0"
+        }
+      ]
+    },
+    "missing_descriptions": {
+      "count": 96,
+      "examples": [
+        {
+          "sample_id": "train_dataset_13",
+          "issue": "Fields missing descriptions: ['listing_id', 'address', 'city', 'state', 'zip_code', 'price', 'bedrooms', 'bathrooms', 'area_sqft', 'listed_date', 'has_garage', 'agent_name']"
+        },
+        {
+          "sample_id": "train_dataset_25",
+          "issue": "Fields missing descriptions: ['transaction_id', 'account_id', 'amount', 'currency', 'timestamp', 'merchant_name']"
+        },
+        {
+          "sample_id": "train_dataset_28",
+          "issue": "Fields missing descriptions: ['first_name', 'last_name', 'email']"
+        },
+        {
+          "sample_id": "train_dataset_43",
+          "issue": "Fields missing descriptions: ['transaction_id', 'account_id', 'amount', 'transaction_date', 'merchant_name']"
+        },
+        {
+          "sample_id": "train_dataset_73",
+          "issue": "Fields missing descriptions: ['listing_id', 'address', 'city', 'state', 'zip_code', 'price', 'bedrooms', 'bathrooms', 'area_sqft', 'listed_date']"
+        }
+      ]
+    },
+    "boolean_logic": {
+      "count": 18,
+      "examples": [
+        {
+          "sample_id": "train_dataset_39_nlq_2",
+          "issue": "Multiple nested bool queries - could be simplified",
+          "query_snippet": "{\"query\": {\"bool\": {\"should\": [{\"bool\": {\"must\": [{\"term\": {\"first_name\": \"John\"}}, {\"term\": {\"last_name\": \"Smith\"}}]}}, {\"bool\": {\"must\": [{\"term\": {\"first_name\": \"Jane\"}}, {\"term\": {\"last_name\": \"Do..."
+        },
+        {
+          "sample_id": "train_dataset_137_nlq_0",
+          "issue": "Multiple nested bool queries - could be simplified",
+          "query_snippet": "{\"query\": {\"bool\": {\"must\": [{\"nested\": {\"path\": \"items\", \"query\": {\"bool\": {\"must\": [{\"match\": {\"items.product_name\": \"Laptop Pro\"}}, {\"range\": {\"items.quantity\": {\"gt\": 1}}}]}}}}, {\"range\": {\"total_..."
+        },
+        {
+          "sample_id": "train_dataset_171_nlq_2",
+          "issue": "Multiple nested bool queries - could be simplified",
+          "query_snippet": "{\"query\": {\"bool\": {\"must\": {\"term\": {\"blood_type\": \"O\"}}, \"should\": [{\"bool\": {\"must\": [{\"match\": {\"first_name\": \"John\"}}, {\"match\": {\"last_name\": \"Smith\"}}]}}, {\"bool\": {\"must\": [{\"match\": {\"first_n..."
+        },
+        {
+          "sample_id": "train_dataset_366_nlq_2",
+          "issue": "Multiple nested bool queries - could be simplified",
+          "query_snippet": "{\"query\": {\"bool\": {\"should\": [{\"bool\": {\"must\": [{\"term\": {\"first_name.keyword\": \"John\"}}, {\"term\": {\"last_name.keyword\": \"Doe\"}}]}}, {\"bool\": {\"must\": [{\"term\": {\"first_name.keyword\": \"Jane\"}}, {\"te..."
+        },
+        {
+          "sample_id": "train_dataset_392_nlq_1",
+          "issue": "Multiple nested bool queries - could be simplified",
+          "query_snippet": "{\"query\": {\"bool\": {\"should\": [{\"bool\": {\"must\": [{\"match\": {\"first_name\": \"John\"}}, {\"match\": {\"last_name\": \"Smith\"}}]}}, {\"bool\": {\"must\": [{\"match\": {\"first_name\": \"Jane\"}}, {\"match\": {\"last_name\":..."
+        }
+      ]
+    },
+    "placeholder_text": {
+      "count": 22,
+      "examples": [
+        {
+          "sample_id": "train_dataset_84_nlq_2",
+          "issue": "NLQ contains placeholder text",
+          "nlq": "List patients who had a 'blood pressure' lab test with a value greater than 140."
+        },
+        {
+          "sample_id": "train_dataset_111_nlq_2",
+          "issue": "NLQ contains placeholder text",
+          "nlq": "Show the latest sensor data for unit 'U101'."
+        },
+        {
+          "sample_id": "train_dataset_119_nlq_2",
+          "issue": "NLQ contains placeholder text",
+          "nlq": "Get the latest location and speed for vehicle 'V005'."
+        },
+        {
+          "sample_id": "train_dataset_150_nlq_2",
+          "issue": "NLQ contains placeholder text",
+          "nlq": "List the latest temperature readings for sensor 'TH-Sensor-007'."
+        },
+        {
+          "sample_id": "train_dataset_206_nlq_2",
+          "issue": "NLQ contains placeholder text",
+          "nlq": "List bugs reported by 'qa_tester' where the title contains 'crash' or 'memory leak'."
+        }
+      ]
+    },
+    "overly_complex_nlq": {
+      "count": 6,
+      "examples": [
+        {
+          "sample_id": "train_dataset_276_nlq_0",
+          "issue": "NLQ is very long (>25 words)",
+          "nlq": "Retrieve all temperature readings from 'sensor_temp_001' in 'Server Room 1' for the last 24 hours wh..."
+        },
+        {
+          "sample_id": "train_dataset_1170_nlq_0",
+          "issue": "NLQ is very long (>25 words)",
+          "nlq": "Find all 'vegetarian' recipes in 'Italian' cuisine that take less than 45 minutes of total cook and ..."
+        },
+        {
+          "sample_id": "train_dataset_1340_nlq_2",
+          "issue": "NLQ is very long (>25 words)",
+          "nlq": "List all weather records for conditions involving 'Snow' within a 100km radius of Denver, CO (latitu..."
+        },
+        {
+          "sample_id": "train_dataset_1459_nlq_0",
+          "issue": "NLQ is very long (>25 words)",
+          "nlq": "Find all products in the 'electronics' category that cost less than 500 dollars and have a rating of..."
+        },
+        {
+          "sample_id": "train_dataset_1462_nlq_0",
+          "issue": "NLQ is very long (>25 words)",
+          "nlq": "Find all houses for sale in Austin, Texas with at least 3 bedrooms, between 2 and 4 bathrooms, and a..."
+        }
+      ]
+    },
+    "date_handling": {
+      "count": 9,
+      "examples": [
+        {
+          "sample_id": "train_dataset_313_nlq_1",
+          "issue": "Date range without proper format",
+          "pattern": "\"gte\":\\s*\"now-\\d+[MD]\""
+        },
+        {
+          "sample_id": "train_dataset_346_nlq_0",
+          "issue": "Date range without proper format",
+          "pattern": "\"gte\":\\s*\"now-\\d+[MD]\""
+        },
+        {
+          "sample_id": "train_dataset_585_nlq_3",
+          "issue": "Mixed date formats",
+          "pattern": "\"gte\":\\s*\"\\d{4}-\\d{2}-\\d{2}\".*\"format\""
+        },
+        {
+          "sample_id": "train_dataset_754_nlq_1",
+          "issue": "Date range without proper format",
+          "pattern": "\"gte\":\\s*\"now-\\d+[MD]\""
+        },
+        {
+          "sample_id": "train_dataset_1546_nlq_2",
+          "issue": "Date range without proper format",
+          "pattern": "\"gte\":\\s*\"now-\\d+[MD]\""
+        }
+      ]
+    }
+  }
+}
